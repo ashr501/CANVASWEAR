@@ -47,6 +47,8 @@ export interface BrandCopy {
   heroImage?: {url: string; alt: string};
   /** ヒーローで切り替えて見せる画像。指定があれば heroImage より優先する。 */
   heroSlides?: {url: string; alt: string; caption: string}[];
+  /** ヒーローのボタンの下に出す小さなお知らせ（例：送料無料のコード） */
+  heroNote?: {label: string; detail: string; code?: string};
   featuredEyebrow: string;
   featuredHeading: string;
   newEyebrow: string;
@@ -297,7 +299,7 @@ export const BRANDS: Record<BrandId, BrandDefinition> = {
     heroLayout: 'split',
     heroHeading: ['着るものぜんぶ、', 'キャンバス。'],
     heroBody:
-      '写真もイラストも、全面フルカラーの昇華プリントで。Tシャツからドレス、バッグまで、どんな柄でも1点からお作りします。3点以上のご注文（国内・1か所へのお届け）は、コード「Canv-26shipfree」で送料無料です。',
+      '写真もイラストも、全面フルカラーの昇華プリントで。Tシャツからドレス、バッグまで、どんな柄でも1点からお作りします。',
     hostMatches: ['canvaswear', 'custom-print'],
     envPrefix: 'BRAND4',
     collections: {
@@ -344,6 +346,11 @@ export const BRANDS: Record<BrandId, BrandDefinition> = {
       heroPrimaryCta: '商品を見る',
       heroSecondaryCta: '動画で見る',
       heroSecondaryHref: '/videos',
+      heroNote: {
+        label: '3点以上で送料無料',
+        detail: '国内・1か所へのお届け。ご注文時にコードを入力してください。',
+        code: 'Canv-26shipfree',
+      },
       // 企業の販促グッズとチームのお揃いを場面ごとに見せる（PenのAI生成による合成イメージ。企業ロゴは架空。柄はAlo Loreの柄ギャラリーを参考にした）
       heroSlides: [
         {

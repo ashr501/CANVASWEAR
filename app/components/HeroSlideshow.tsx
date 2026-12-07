@@ -40,12 +40,35 @@ export default function HeroSlideshow({slides}: {slides: HeroSlide[]}) {
 
   const current = slides[index];
 
+  const dots = slides.map((slide, i) => (
+    <button
+      key={slide.url}
+      type="button"
+      onClick={() => setIndex(i)}
+      aria-label={`${i + 1}枚目：${slide.caption}`}
+      aria-current={i === index}
+      className="flex items-center justify-center w-6 h-6"
+    >
+      <span
+        aria-hidden="true"
+        className="block rounded-full"
+        style={{
+          width: i === index ? 18 : 7,
+          height: 7,
+          backgroundColor: i === index ? 'var(--color-primary)' : 'var(--color-text-muted)',
+          opacity: i === index ? 1 : 0.45,
+          transition: reducedMotion ? 'none' : 'width 300ms var(--ease, ease)',
+        }}
+      />
+    </button>
+  ));
+
   return (
     <div>
       <figure
         className="relative overflow-hidden"
         style={{
-          borderRadius: '28px',
+          borderRadius: 'var(--hero-radius, 28px)',
           backgroundColor: '#FFFFFF',
           border: '1px solid var(--color-border)',
           boxShadow: '0 24px 60px rgba(31, 27, 24, 0.08)',
@@ -77,7 +100,7 @@ export default function HeroSlideshow({slides}: {slides: HeroSlide[]}) {
           />
         ))}
         <figcaption
-          className="absolute left-4 bottom-4 md:left-5 md:bottom-5 px-3.5 py-1.5 rounded-full text-[11px] md:text-xs font-medium"
+          className="hidden md:block absolute left-5 bottom-5 px-3.5 py-1.5 rounded-full text-xs font-medium"
           style={{backgroundColor: 'var(--color-text)', color: 'var(--color-bg)'}}
           aria-live={paused || reducedMotion ? 'polite' : 'off'}
         >
@@ -85,35 +108,21 @@ export default function HeroSlideshow({slides}: {slides: HeroSlide[]}) {
         </figcaption>
         {slides.length > 1 && (
           <div
-            className="absolute right-4 bottom-4 md:right-5 md:bottom-5 flex items-center gap-1 px-2 py-1.5 rounded-full"
+            className="hidden md:flex absolute right-5 bottom-5 items-center gap-1 px-2 py-1.5 rounded-full"
             style={{backgroundColor: 'rgba(255,255,255,0.85)'}}
           >
-            {slides.map((slide, i) => (
-              <button
-                key={slide.url}
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`${i + 1}枚目：${slide.caption}`}
-                aria-current={i === index}
-                className="flex items-center justify-center w-6 h-6"
-              >
-                <span
-                  aria-hidden="true"
-                  className="block rounded-full"
-                  style={{
-                    width: i === index ? 18 : 7,
-                    height: 7,
-                    backgroundColor: i === index ? 'var(--color-primary)' : 'var(--color-text-muted)',
-                    opacity: i === index ? 1 : 0.45,
-                    transition: reducedMotion ? 'none' : 'width 300ms var(--ease, ease)',
-                  }}
-                />
-              </button>
-            ))}
+            {dots}
           </div>
         )}
       </figure>
-      <p className="mt-3 text-[11px] leading-relaxed text-right" style={{color: 'var(--color-text-muted)'}}>
+      {/* スマホでは場面名と切り替えの点を画像の下に出す（画像に重ねると人物や点とぶつかるため） */}
+      <div className="md:hidden mt-2.5 flex items-center justify-between gap-3">
+        <p className="text-[13px] font-bold" style={{color: 'var(--color-text)'}} aria-live={paused || reducedMotion ? 'polite' : 'off'}>
+          {current.caption}
+        </p>
+        {slides.length > 1 && <div className="flex items-center shrink-0">{dots}</div>}
+      </div>
+      <p className="mt-2 md:mt-3 text-[10px] md:text-[11px] leading-relaxed md:text-right" style={{color: 'var(--color-text-muted)'}}>
         写真はAIで作った仕上がりイメージ（合成）です。柄の配置・色味・形は実際の商品と異なる場合があります。
       </p>
     </div>

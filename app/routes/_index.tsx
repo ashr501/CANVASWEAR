@@ -932,8 +932,8 @@ function CanvaswearHero({
             'linear-gradient(100deg, var(--color-bg) 0%, var(--color-bg) 38%, transparent 75%)',
         }}
       />
-      <div className="container-brand relative py-10 md:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="container-brand relative pt-5 pb-10 md:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5">
             <p
               className="flex items-center gap-3 text-xs mb-5"
@@ -986,6 +986,27 @@ function CanvaswearHero({
                 {brand.copy.heroSecondaryCta}
               </Link>
             </div>
+            {brand.copy.heroNote && (
+              <div
+                className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl px-4 py-3 max-w-md"
+                style={{backgroundColor: 'var(--color-surface, #FFFFFF)', border: '1px solid var(--color-border)'}}
+              >
+                <span className="text-sm font-bold" style={{color: 'var(--color-primary)'}}>
+                  {brand.copy.heroNote.label}
+                </span>
+                {brand.copy.heroNote.code && (
+                  <code
+                    className="text-[13px] font-semibold px-2 py-0.5 rounded-md select-all"
+                    style={{backgroundColor: 'var(--color-bg)', color: 'var(--color-text)', border: '1px dashed var(--color-border)'}}
+                  >
+                    {brand.copy.heroNote.code}
+                  </code>
+                )}
+                <span className="basis-full text-xs leading-relaxed" style={{color: 'var(--color-text-muted)'}}>
+                  {brand.copy.heroNote.detail}
+                </span>
+              </div>
+            )}
             {/* 品ぞろえの多さを最初に伝える。件数が届くまでは何も出さない（高さは確保してレイアウトが跳ねないようにする） */}
             <div className="mt-9 min-h-[3.25rem]">
               <Suspense fallback={null}>
@@ -1029,7 +1050,8 @@ function CanvaswearHero({
             </div>
           </div>
 
-          <div className="lg:col-span-7 relative">
+          {/* スマホでは画像を先に見せる（文字だけの1画面目にしない） */}
+          <div className="lg:col-span-7 relative order-first lg:order-none">
             {hasVisual && (
               <>
                 {/* 飾りは商品やモデルに重ならないよう、画像の左上の角と下辺の空いたところにだけ置く */}
@@ -1037,7 +1059,7 @@ function CanvaswearHero({
                   kind="diamond"
                   tone="red"
                   size={84}
-                  className="absolute -top-6 -left-3 md:-top-8 md:-left-8 z-10 w-14 h-14 md:w-[84px] md:h-[84px]"
+                  className="hidden md:block absolute md:-top-8 md:-left-8 z-10 md:w-[84px] md:h-[84px]"
                   style={{transform: 'rotate(-8deg)', boxShadow: '0 10px 24px rgba(31,27,24,0.14)'}}
                 />
                 {/* スライドショーのときは下に注記を出すので、下辺の飾りは置かない */}
