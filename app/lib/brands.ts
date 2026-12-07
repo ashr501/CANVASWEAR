@@ -297,7 +297,7 @@ export const BRANDS: Record<BrandId, BrandDefinition> = {
     heroLayout: 'split',
     heroHeading: ['着るものぜんぶ、', 'キャンバス。'],
     heroBody:
-      '写真もイラストも、全面フルカラーの昇華プリントで。Tシャツからドレス、バッグまで、どんな柄でも1点からお作りします。',
+      '写真もイラストも、全面フルカラーの昇華プリントで。Tシャツからドレス、バッグまで、どんな柄でも1点からお作りします。3点以上のご注文（国内・1か所へのお届け）は、コード「Canv-26shipfree」で送料無料です。',
     hostMatches: ['canvaswear', 'custom-print'],
     envPrefix: 'BRAND4',
     collections: {
