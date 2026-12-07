@@ -347,8 +347,8 @@ export const BRANDS: Record<BrandId, BrandDefinition> = {
       // 企業の販促グッズとチームのお揃いを場面ごとに見せる（PenのAI生成による合成イメージ。企業ロゴは架空。柄はAlo Loreの柄ギャラリーを参考にした）
       heroSlides: [
         {
-          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-0-corporate.jpg?v=1796630928',
-          alt: '架空の企業ロゴを入れたパーカー・カーディガン・キャップ・トートバッグでそろえた会社のスタッフ（仕上がりイメージ・合成）',
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-0-corporate-v2.jpg?v=1796631891',
+          alt: '架空の「ナミカゼ株式会社」のロゴを入れたパーカー・帽子・エプロン・カーディガンでそろえた会社のスタッフ（仕上がりイメージ・合成）',
           caption: '会社のロゴで、オリジナルグッズに',
         },
         {
