@@ -351,36 +351,36 @@ export const BRANDS: Record<BrandId, BrandDefinition> = {
         detail: '国内・1か所へのお届け。ご注文時にコードを入力してください。',
         code: 'Canv-26shipfree',
       },
-      // 企業の販促グッズとチームのお揃いを場面ごとに見せる（PenのAI生成による合成イメージ。企業ロゴは架空。柄はAlo Loreの柄ギャラリーを参考にした）
+      // 企業の販促グッズとチームのお揃いを、屋外やお店の場面で見せる（PenのAI生成による合成イメージ。企業ロゴは架空。柄はAlo Loreの柄ギャラリーを参考にした）
       heroSlides: [
         {
-          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-0-corporate-v2.jpg?v=1796631891',
-          alt: '架空の「ナミカゼ株式会社」のロゴを入れたパーカー・帽子・エプロン・カーディガンでそろえた会社のスタッフ（仕上がりイメージ・合成）',
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-0-corporate.jpg?v=1796674925',
+          alt: '架空の「ナミカゼ株式会社」のイベントブースで、ロゴ入りのパーカー・帽子・エプロン・トートバッグを使うスタッフ（仕上がりイメージ・合成）',
           caption: '会社のロゴで、オリジナルグッズに',
         },
         {
-          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-1-family.jpg?v=1796629046',
-          alt: '同じ柄で作ったベスト・ロングワンピース・キッズ服・犬のバンダナを着た家族（仕上がりイメージ・合成）',
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-1-family.jpg?v=1796674925',
+          alt: '同じ柄のベスト・ロングワンピース・キッズ服・犬のバンダナで、海辺の芝生を歩く家族（仕上がりイメージ・合成）',
           caption: '家族とペットで、おそろい',
         },
         {
-          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-2-hula.jpg?v=1796629047',
-          alt: '同じ柄のオフショルダーロングワンピースとアロハシャツをそろえたフラのチーム（仕上がりイメージ・合成）',
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-2-hula-b.jpg?v=1796674925',
+          alt: '同じ柄のオフショルダードレスで海辺の芝生で踊るフラのチームと、アロハシャツのウクレレ奏者（仕上がりイメージ・合成）',
           caption: 'フラのチームで',
         },
         {
-          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-3-wedding.jpg?v=1796629047',
-          alt: '夕焼け色のグラデーションでそろえたベストとロングワンピースの結婚式の4人（仕上がりイメージ・合成）',
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-3-wedding.jpg?v=1796674925',
+          alt: '夕焼けのグラデーション柄のベストとロングワンピースで、ガーデンウェディングで乾杯する友人たち（仕上がりイメージ・合成）',
           caption: '結婚式のおそろいに',
         },
         {
-          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-4-staff.jpg?v=1796629046',
-          alt: '紺地の植物柄のアロハシャツとVネックTシャツでそろえたカフェのスタッフ（仕上がりイメージ・合成）',
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-4-staff.jpg?v=1796674925',
+          alt: '同じ柄のアロハシャツとVネックTシャツで、海辺のカフェのテラスで働くスタッフ（仕上がりイメージ・合成）',
           caption: 'お店のユニフォームに',
         },
         {
-          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-5-goods.jpg?v=1796629046',
-          alt: '同じ葉の柄で作ったクッションカバー・トートバッグ・バスタオル・ポーチ（仕上がりイメージ・合成）',
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-5-goods.jpg?v=1796674925',
+          alt: 'ピンクとオレンジの同じ柄のクッション・ビーチタオル・ポーチ・トートバッグを砂浜に広げたピクニック（仕上がりイメージ・合成）',
           caption: '雑貨も同じ柄で',
         },
       ],
