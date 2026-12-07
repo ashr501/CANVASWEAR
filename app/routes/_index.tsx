@@ -15,6 +15,7 @@ import {countCollections} from '~/lib/counts.server';
 import ProductCard from '~/components/ProductCard';
 import FaqSection from '~/components/FaqSection';
 import PatternTile from '~/components/PatternTile';
+import HeroSlideshow from '~/components/HeroSlideshow';
 import InstagramSection from '~/components/InstagramSection';
 import {getInstagramPosts, type InstagramPost} from '~/lib/instagram.server';
 import {getBrandConfig} from '~/lib/brand.server';
@@ -908,6 +909,8 @@ function CanvaswearHero({
 }) {
   const heading = brand.heroHeading ?? [brand.taglineJa];
   const heroImage = brand.copy.heroImage;
+  const heroSlides = brand.copy.heroSlides;
+  const hasVisual = Boolean(heroSlides?.length || heroImage);
 
   return (
     <section
@@ -1027,7 +1030,7 @@ function CanvaswearHero({
           </div>
 
           <div className="lg:col-span-7 relative">
-            {heroImage && (
+            {hasVisual && (
               <>
                 {/* 飾りは商品やモデルに重ならないよう、画像の左上の角と下辺の空いたところにだけ置く */}
                 <PatternTile
@@ -1037,16 +1040,21 @@ function CanvaswearHero({
                   className="absolute -top-6 -left-3 md:-top-8 md:-left-8 z-10 w-14 h-14 md:w-[84px] md:h-[84px]"
                   style={{transform: 'rotate(-8deg)', boxShadow: '0 10px 24px rgba(31,27,24,0.14)'}}
                 />
-                <PatternTile
-                  kind="wave"
-                  tone="ink"
-                  size={72}
-                  className="hidden md:block absolute -bottom-8 left-[42%] z-10"
-                  style={{transform: 'rotate(10deg)', boxShadow: '0 10px 24px rgba(31,27,24,0.14)'}}
-                />
+                {/* スライドショーのときは下に注記を出すので、下辺の飾りは置かない */}
+                {!heroSlides?.length && (
+                  <PatternTile
+                    kind="wave"
+                    tone="ink"
+                    size={72}
+                    className="hidden md:block absolute -bottom-8 left-[42%] z-10"
+                    style={{transform: 'rotate(10deg)', boxShadow: '0 10px 24px rgba(31,27,24,0.14)'}}
+                  />
+                )}
               </>
             )}
-            {heroImage ? (
+            {heroSlides?.length ? (
+              <HeroSlideshow slides={heroSlides} />
+            ) : heroImage ? (
               // ラインナップ画像は白背景なので、白い台紙（キャンバス）に載せて見せる
               <figure
                 className="relative overflow-hidden"

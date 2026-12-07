@@ -45,6 +45,8 @@ export interface BrandCopy {
   heroSecondaryHref?: string;
   /** ヒーローに敷く横長のビジュアル。未指定なら商品画像を出す。 */
   heroImage?: {url: string; alt: string};
+  /** ヒーローで切り替えて見せる画像。指定があれば heroImage より優先する。 */
+  heroSlides?: {url: string; alt: string; caption: string}[];
   featuredEyebrow: string;
   featuredHeading: string;
   newEyebrow: string;
@@ -342,10 +344,34 @@ export const BRANDS: Record<BrandId, BrandDefinition> = {
       heroPrimaryCta: '商品を見る',
       heroSecondaryCta: '動画で見る',
       heroSecondaryHref: '/videos',
-      heroImage: {
-        url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-lineup.jpg?v=1788498734',
-        alt: '同じ柄をプリントしたバケットハット・キャップ・トートバッグ・パーカー・ジャケット・エプロン・ドレス',
-      },
+      // チームのお揃いを場面ごとに見せる（PenのAI生成による合成イメージ。柄はAlo Loreの柄ギャラリーを参考にした）
+      heroSlides: [
+        {
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-1-family.jpg?v=1796629046',
+          alt: '同じ柄で作ったベスト・ロングワンピース・キッズ服・犬のバンダナを着た家族（仕上がりイメージ・合成）',
+          caption: '家族とペットで、おそろい',
+        },
+        {
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-2-hula.jpg?v=1796629047',
+          alt: '同じ柄のオフショルダーロングワンピースとアロハシャツをそろえたフラのチーム（仕上がりイメージ・合成）',
+          caption: 'フラのチームで',
+        },
+        {
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-3-wedding.jpg?v=1796629047',
+          alt: '夕焼け色のグラデーションでそろえたベストとロングワンピースの結婚式の4人（仕上がりイメージ・合成）',
+          caption: '結婚式のおそろいに',
+        },
+        {
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-4-staff.jpg?v=1796629046',
+          alt: '紺地の植物柄のアロハシャツとVネックTシャツでそろえたカフェのスタッフ（仕上がりイメージ・合成）',
+          caption: 'お店のユニフォームに',
+        },
+        {
+          url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-team-5-goods.jpg?v=1796629046',
+          alt: '同じ葉の柄で作ったクッションカバー・トートバッグ・バスタオル・ポーチ（仕上がりイメージ・合成）',
+          caption: '雑貨も同じ柄で',
+        },
+      ],
     },
     theme: {
       cssVars: {

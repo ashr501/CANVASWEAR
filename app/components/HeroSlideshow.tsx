@@ -1,0 +1,121 @@
+import {useEffect, useState} from 'react';
+
+export interface HeroSlide {
+  url: string;
+  alt: string;
+  /** 画像の左下に出す場面名（例：フラのチームで） */
+  caption: string;
+}
+
+const INTERVAL_MS = 5000;
+
+/**
+ * トップのヒーロー画像を、数枚のお揃い写真でゆっくり切り替える。
+ * - フェードで切り替え、5秒ごとに次へ進む
+ * - マウスを乗せている間・キーボードで操作している間・タブが裏にある間は止める
+ * - 「動きを減らす」設定の人には自動で切り替えない（点のボタンで手動で切り替えられる）
+ * - 文字は画像に焼き込まず、ここでHTMLとして出す（スマホでも読めるように）
+ */
+export default function HeroSlideshow({slides}: {slides: HeroSlide[]}) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (paused || reducedMotion || slides.length < 2) return;
+    const id = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      setIndex((i) => (i + 1) % slides.length);
+    }, INTERVAL_MS);
+    return () => window.clearInterval(id);
+  }, [paused, reducedMotion, slides.length]);
+
+  const current = slides[index];
+
+  return (
+    <div>
+      <figure
+        className="relative overflow-hidden"
+        style={{
+          borderRadius: '28px',
+          backgroundColor: '#FFFFFF',
+          border: '1px solid var(--color-border)',
+          boxShadow: '0 24px 60px rgba(31, 27, 24, 0.08)',
+          aspectRatio: '5 / 3',
+        }}
+        aria-roledescription="スライドショー"
+        aria-label="お揃いの仕上がりイメージ"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        {slides.map((slide, i) => (
+          <img
+            key={slide.url}
+            src={slide.url}
+            alt={slide.alt}
+            width={1600}
+            height={960}
+            aria-hidden={i !== index}
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{
+              opacity: i === index ? 1 : 0,
+              transition: reducedMotion ? 'none' : 'opacity 900ms var(--ease, ease)',
+            }}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchPriority={i === 0 ? 'high' : 'auto'}
+            decoding="async"
+          />
+        ))}
+        <figcaption
+          className="absolute left-4 bottom-4 md:left-5 md:bottom-5 px-3.5 py-1.5 rounded-full text-[11px] md:text-xs font-medium"
+          style={{backgroundColor: 'var(--color-text)', color: 'var(--color-bg)'}}
+          aria-live={paused || reducedMotion ? 'polite' : 'off'}
+        >
+          {current.caption}
+        </figcaption>
+        {slides.length > 1 && (
+          <div
+            className="absolute right-4 bottom-4 md:right-5 md:bottom-5 flex items-center gap-1 px-2 py-1.5 rounded-full"
+            style={{backgroundColor: 'rgba(255,255,255,0.85)'}}
+          >
+            {slides.map((slide, i) => (
+              <button
+                key={slide.url}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`${i + 1}枚目：${slide.caption}`}
+                aria-current={i === index}
+                className="flex items-center justify-center w-6 h-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="block rounded-full"
+                  style={{
+                    width: i === index ? 18 : 7,
+                    height: 7,
+                    backgroundColor: i === index ? 'var(--color-primary)' : 'var(--color-text-muted)',
+                    opacity: i === index ? 1 : 0.45,
+                    transition: reducedMotion ? 'none' : 'width 300ms var(--ease, ease)',
+                  }}
+                />
+              </button>
+            ))}
+          </div>
+        )}
+      </figure>
+      <p className="mt-3 text-[11px] leading-relaxed text-right" style={{color: 'var(--color-text-muted)'}}>
+        写真はAIで作った仕上がりイメージ（合成）です。柄の配置・色味・形は実際の商品と異なる場合があります。
+      </p>
+    </div>
+  );
+}
