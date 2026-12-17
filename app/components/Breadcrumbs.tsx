@@ -6,7 +6,7 @@ export interface Crumb {
   to?: string;
 }
 
-/** 画面に出すパンくず。「ホーム ＞ コレクション一覧 ＞ 現在のページ」のように並べる */
+/** 画面に出すパンくず。「ホーム ＞ メンズ ＞ トップス ＞ 現在のページ」のように並べる */
 export default function Breadcrumbs({items}: {items: Crumb[]}) {
   return (
     <nav aria-label="パンくずリスト" className="text-xs" style={{color: 'var(--color-text-muted)'}}>

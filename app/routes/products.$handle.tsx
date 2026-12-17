@@ -20,6 +20,7 @@ import FaqSection from '~/components/FaqSection';
 import {stripLegacyPatternPicker} from '~/lib/pattern-picker';
 import PatternLibraryPicker, {type SelectedLibraryPattern} from '~/components/PatternLibraryPicker';
 import Breadcrumbs from '~/components/Breadcrumbs';
+import {productCrumbs} from '~/lib/catalog-categories';
 
 export const meta = ({data}: any) => {
   if (!data?.product) return [{title: '商品'}];
@@ -180,15 +181,15 @@ export async function loader({params, request, context}: LoaderFunctionArgs) {
         )
     : Promise.resolve([]);
 
-  // パンくず（CANVASWEARSだけ）：ホーム ＞ コレクション一覧 ＞ 商品のカテゴリ ＞ 商品名。
-  // カテゴリはナビのコレクション（タグで分けたもの）のうち、商品タグと名前が一致する最初のもの。
-  const navCrumb = brand.nav.find((n) => product.product.tags.includes(n.label));
+  // パンくず（CANVASWEARSだけ）：ホーム ＞ メンズ ＞ トップス ＞ ポロシャツ ＞ 商品名 のように、
+  // 商品の実際の種類に合わせた深さで出す（決め方は app/lib/catalog-categories.ts）。
+  // 性別・種類が分からない商品は、分かるところまでで止める。
   const crumbs =
     brand.id === 'custom-print'
-      ? [
-          {label: 'コレクション一覧', to: '/collections'},
-          ...(navCrumb ? [{label: navCrumb.label, to: `/collections/${navCrumb.handle}`}] : []),
-        ]
+      ? productCrumbs(product.product.title, product.product.tags ?? []).map((c) => ({
+          label: c.label,
+          to: c.to!,
+        }))
       : null;
 
   // 説明文に埋め込まれたAlo Lore用の柄選び（CANVASWEARSでは動かず空の枠になる）を取り除く
