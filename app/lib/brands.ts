@@ -354,6 +354,11 @@ export const BRANDS: Record<BrandId, BrandDefinition> = {
       // 企業の販促グッズとチームのお揃いを、屋外やお店の場面で見せる（PenのAI生成による合成イメージ。企業ロゴは架空。柄はAlo Loreの柄ギャラリーを参考にした）
       heroSlides: [
         {
+          url: '/images/canvaswears-hero-gift-v1.jpg',
+          alt: '桜柄で「祝卒業」と入れたサッカーボール、「祝優勝」と入れたバスケットボール、ロゴ入りの野球ボールとアメフトボールを棚に飾った記念ボールのギフト。見出し「思い出を、飾れるギフトに。」。ボールは空気を抜いた状態でお届けします（仕上がりイメージ・合成）',
+          caption: '卒業・優勝の記念ボールをギフトに',
+        },
+        {
           url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-0-corporate.jpg?v=1796674925',
           alt: '架空の「ナミカゼ株式会社」のイベントブースで、ロゴ入りのパーカー・帽子・エプロン・トートバッグを使うスタッフ（仕上がりイメージ・合成）',
           caption: '会社のロゴで、オリジナルグッズに',
