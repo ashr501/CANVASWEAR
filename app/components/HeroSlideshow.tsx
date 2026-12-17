@@ -122,9 +122,6 @@ export default function HeroSlideshow({slides}: {slides: HeroSlide[]}) {
         </p>
         {slides.length > 1 && <div className="flex items-center shrink-0">{dots}</div>}
       </div>
-      <p className="mt-2 md:mt-3 text-[10px] md:text-[11px] leading-relaxed md:text-right" style={{color: 'var(--color-text-muted)'}}>
-        写真はAIで作った仕上がりイメージ（合成）です。柄の配置・色味・形は実際の商品と異なる場合があります。
-      </p>
     </div>
   );
 }
