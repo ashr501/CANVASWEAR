@@ -13,10 +13,11 @@ import clsx from 'clsx';
 import {countCollection} from '~/lib/counts.server';
 import {formatCount} from '~/lib/format';
 import {isBoldBrand, type PublicBrand} from '~/lib/brands';
+import Breadcrumbs from '~/components/Breadcrumbs';
 
 export const meta = ({data}: any) => {
   if (!data?.collection) return [{title: 'コレクション'}];
-  const {collection, seoUrl, brandName, origin, handle} = data;
+  const {collection, seoUrl, brandName, origin, handle, brandId} = data;
   const canonical = seoUrl.split('?')[0];
 
   return getSeoMeta({
@@ -37,7 +38,9 @@ export const meta = ({data}: any) => {
       },
       breadcrumbJsonLd(origin, [
         {name: 'ホーム', path: '/'},
-        {name: '全商品', path: '/products'},
+        brandId === 'custom-print'
+          ? {name: 'コレクション一覧', path: '/collections'}
+          : {name: '全商品', path: '/products'},
         {name: collection.title, path: `/collections/${handle}`},
       ]),
       // 一覧の中身をGoogleに伝える。リッチリザルトの対象になりうる
@@ -109,6 +112,17 @@ export default function CollectionPage() {
         }
       >
         <div className="container-brand">
+          {brandId === 'custom-print' && (
+            <div className="mb-6">
+              <Breadcrumbs
+                items={[
+                  {label: 'ホーム', to: '/'},
+                  {label: 'コレクション一覧', to: '/collections'},
+                  {label: collection.title},
+                ]}
+              />
+            </div>
+          )}
           <p
             className="text-xs tracking-widest uppercase mb-3"
             style={{color: isAvantGarde ? 'var(--color-accent)' : 'var(--color-primary)'}}

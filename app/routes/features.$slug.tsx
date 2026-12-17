@@ -6,6 +6,7 @@ import ProductCard from '~/components/ProductCard';
 import {getBrandConfig} from '~/lib/brand.server';
 import {FEATURES, buildFeatureProductsQuery} from '~/lib/features';
 import {breadcrumbJsonLd, originOf, titleTemplate} from '~/lib/seo';
+import Breadcrumbs from '~/components/Breadcrumbs';
 
 /**
  * トップのヒーロー画像から開く特集ページ。
@@ -82,6 +83,10 @@ export default function FeaturePage() {
   return (
     <div>
       <div className="container-brand pt-6 md:pt-10">
+        {/* 特集はShopifyのコレクションではないので、コレクション一覧の下には置かない */}
+        <div className="mb-4">
+          <Breadcrumbs items={[{label: 'ホーム', to: '/'}, {label: `特集：${feature.title}`}]} />
+        </div>
         {image && (
           <img
             src={image.url}

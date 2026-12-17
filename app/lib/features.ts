@@ -36,19 +36,40 @@ export const FEATURES: Record<string, Feature> = {
   corporate: {
     brand: 'custom-print',
     title: '会社のロゴで、オリジナルグッズに',
-    lead: '会社やお店のロゴを入れて、パーカー、キャップ、エプロン、トートバッグを作れます。イベントや販促用にお使いください。',
+    lead: '会社やお店のロゴを入れて、スタッフのポロシャツやTシャツ、パーカー、ジャケット、キャップ、エプロンを作れます。トートバッグやリュック、社員証ケース、ペンケース、保温ボトル、コースターなど、配る品や記念品にもどうぞ。',
+    // 2026-12-17に拡充：Adminで、販売中・CANVASWEARチャネル公開・custom-print コレクション内を確認した商品
     handles: [
+      // 上着・トップス
       'custom-print-z72m',
       'custom-print-oh16g',
+      'custom-print-hdfs101',
+      'custom-print-bz80',
+      'custom-print-hdfs063',
+      'custom-print-cs',
+      'custom-print-bza89',
+      'custom-print-hdfs094',
+      'custom-print-czb66',
+      // キャップ
       'custom-print-byd1b',
       'custom-print-byd2',
       'custom-print-byd3b',
+      // エプロン
       'custom-print-r',
       'custom-print-czc9',
       'custom-print-bzj7',
+      // バッグ
       'custom-print-bza10',
       'custom-print-bpne5',
       'custom-print-fzh9',
+      'custom-print-z87',
+      'custom-print-cza71',
+      // デスク・身の回り
+      'custom-print-hyl5',
+      'custom-print-k',
+      'custom-print-hyl3',
+      // 配る品・記念品
+      'custom-print-cz81',
+      'custom-print-w',
     ],
   },
   family: {

@@ -19,10 +19,11 @@ import ProductCard from '~/components/ProductCard';
 import FaqSection from '~/components/FaqSection';
 import {stripLegacyPatternPicker} from '~/lib/pattern-picker';
 import PatternLibraryPicker, {type SelectedLibraryPattern} from '~/components/PatternLibraryPicker';
+import Breadcrumbs from '~/components/Breadcrumbs';
 
 export const meta = ({data}: any) => {
   if (!data?.product) return [{title: '商品'}];
-  const {product, seoUrl, brandName, origin} = data;
+  const {product, seoUrl, brandName, origin, crumbs} = data;
   const price = product.selectedVariant?.price ?? product.priceRange.minVariantPrice;
   const canonical = seoUrl.split('?')[0];
   const description = product.descriptionHtml
@@ -58,11 +59,20 @@ export const meta = ({data}: any) => {
           seller: {'@type': 'Organization', name: brandName},
         },
       },
-      breadcrumbJsonLd(origin, [
-        {name: 'ホーム', path: '/'},
-        {name: '全商品', path: '/products'},
-        {name: product.title, path: `/products/${product.handle}`},
-      ]),
+      breadcrumbJsonLd(
+        origin,
+        crumbs
+          ? [
+              {name: 'ホーム', path: '/'},
+              ...crumbs.map((c: {label: string; to: string}) => ({name: c.label, path: c.to})),
+              {name: product.title, path: `/products/${product.handle}`},
+            ]
+          : [
+              {name: 'ホーム', path: '/'},
+              {name: '全商品', path: '/products'},
+              {name: product.title, path: `/products/${product.handle}`},
+            ],
+      ),
     ],
   });
 };
@@ -170,6 +180,17 @@ export async function loader({params, request, context}: LoaderFunctionArgs) {
         )
     : Promise.resolve([]);
 
+  // パンくず（CANVASWEARSだけ）：ホーム ＞ コレクション一覧 ＞ 商品のカテゴリ ＞ 商品名。
+  // カテゴリはナビのコレクション（タグで分けたもの）のうち、商品タグと名前が一致する最初のもの。
+  const navCrumb = brand.nav.find((n) => product.product.tags.includes(n.label));
+  const crumbs =
+    brand.id === 'custom-print'
+      ? [
+          {label: 'コレクション一覧', to: '/collections'},
+          ...(navCrumb ? [{label: navCrumb.label, to: `/collections/${navCrumb.handle}`}] : []),
+        ]
+      : null;
+
   // 説明文に埋め込まれたAlo Lore用の柄選び（CANVASWEARSでは動かず空の枠になる）を取り除く
   const descriptionHtml = stripLegacyPatternPicker(product.product.descriptionHtml ?? '');
 
@@ -180,11 +201,12 @@ export async function loader({params, request, context}: LoaderFunctionArgs) {
     seoUrl: request.url,
     brandName: brand.name,
     origin: originOf(request),
+    crumbs,
   });
 }
 
 export default function ProductDetail() {
-  const {product, brandId, relatedProducts} = useLoaderData<typeof loader>();
+  const {product, brandId, relatedProducts, crumbs} = useLoaderData<typeof loader>();
   const {onCartOpen, brand} = useOutletContext<{onCartOpen: () => void; brand: PublicBrand}>();
   const isAvantGarde = isBoldBrand(brandId);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -355,6 +377,13 @@ export default function ProductDetail() {
   return (
     <div className="section-pad">
       <div className="container-brand">
+        {crumbs && (
+          <div className="mb-6">
+            <Breadcrumbs
+              items={[{label: 'ホーム', to: '/'}, ...crumbs, {label: product.title}]}
+            />
+          </div>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
           {/* 画像 */}
           <div className="space-y-3">

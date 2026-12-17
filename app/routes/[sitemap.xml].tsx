@@ -48,6 +48,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
   const urls = [
     {loc: origin, priority: '1.0'},
     {loc: `${origin}/products`, priority: '0.8'},
+    ...(brand.id === 'custom-print' ? [{loc: `${origin}/collections`, priority: '0.7'}] : []),
     {loc: `${origin}/videos`, priority: '0.5'},
     ...Object.entries(FEATURES)
       .filter(([, f]) => f.brand === brand.id)
