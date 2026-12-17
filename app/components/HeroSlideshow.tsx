@@ -16,6 +16,7 @@ const INTERVAL_MS = 5000;
  * トップのヒーロー画像を、数枚のお揃い写真でゆっくり切り替える。
  * - フェードで切り替え、5秒ごとに次へ進む
  * - マウスを乗せている間・キーボードで操作している間・タブが裏にある間は止める
+ * - 点で場面を選んだあとは、自動では切り替えない
  * - 「動きを減らす」設定の人には自動で切り替えない（点のボタンで手動で切り替えられる）
  * - 文字は画像に焼き込まず、ここでHTMLとして出す（スマホでも読めるように）
  * - feature があるスライドは、画像をクリック（Enter）すると特集ページへ進む。
@@ -25,6 +26,8 @@ const INTERVAL_MS = 5000;
 export default function HeroSlideshow({slides}: {slides: HeroSlide[]}) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  // 点で選んだあとは自動で切り替えない（選んだ場面を見ている途中で変わらないように）
+  const [stopped, setStopped] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -36,13 +39,13 @@ export default function HeroSlideshow({slides}: {slides: HeroSlide[]}) {
   }, []);
 
   useEffect(() => {
-    if (paused || reducedMotion || slides.length < 2) return;
+    if (paused || stopped || reducedMotion || slides.length < 2) return;
     const id = window.setInterval(() => {
       if (document.visibilityState !== 'visible') return;
       setIndex((i) => (i + 1) % slides.length);
     }, INTERVAL_MS);
     return () => window.clearInterval(id);
-  }, [paused, reducedMotion, slides.length]);
+  }, [paused, stopped, reducedMotion, slides.length]);
 
   const current = slides[index];
   const href = current.feature ? `/features/${current.feature}` : null;
@@ -51,7 +54,10 @@ export default function HeroSlideshow({slides}: {slides: HeroSlide[]}) {
     <button
       key={slide.url}
       type="button"
-      onClick={() => setIndex(i)}
+      onClick={() => {
+        setIndex(i);
+        setStopped(true);
+      }}
       aria-label={`${i + 1}枚目：${slide.caption}`}
       aria-current={i === index}
       className="flex items-center justify-center w-6 h-6"
@@ -125,14 +131,14 @@ export default function HeroSlideshow({slides}: {slides: HeroSlide[]}) {
         ) : null}
         {/* 点で切り替えたときに、読み上げで場面名を伝える（スマホは画像の下の場面名が受け持つ） */}
         {href ? (
-          <p className="sr-only hidden md:block" aria-live={paused || reducedMotion ? 'polite' : 'off'}>
+          <p className="sr-only hidden md:block" aria-live={paused || stopped || reducedMotion ? 'polite' : 'off'}>
             {current.caption}
           </p>
         ) : (
           <figcaption
             className="hidden md:block absolute left-5 bottom-5 px-3.5 py-1.5 rounded-full text-xs font-medium"
             style={{backgroundColor: 'var(--color-text)', color: 'var(--color-bg)'}}
-            aria-live={paused || reducedMotion ? 'polite' : 'off'}
+            aria-live={paused || stopped || reducedMotion ? 'polite' : 'off'}
           >
             {current.caption}
           </figcaption>
@@ -148,7 +154,7 @@ export default function HeroSlideshow({slides}: {slides: HeroSlide[]}) {
       </figure>
       {/* スマホでは場面名と切り替えの点を画像の下に出す（画像に重ねると人物や点とぶつかるため） */}
       <div className="md:hidden mt-2.5 flex items-center justify-between gap-3">
-        <p className="text-[13px] font-bold" style={{color: 'var(--color-text)'}} aria-live={paused || reducedMotion ? 'polite' : 'off'}>
+        <p className="text-[13px] font-bold" style={{color: 'var(--color-text)'}} aria-live={paused || stopped || reducedMotion ? 'polite' : 'off'}>
           {href ? (
             <Link to={href} className="inline-flex items-center gap-1 py-2 underline underline-offset-4">
               {current.caption}
