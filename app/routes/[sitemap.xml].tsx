@@ -1,5 +1,6 @@
 import type {LoaderFunctionArgs} from 'react-router';
 import {getBrandConfig} from '~/lib/brand.server';
+import {FEATURES} from '~/lib/features';
 
 const MAX_PAGES = 6; // 250件 x 6 = 1500件までカバー
 
@@ -48,6 +49,9 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     {loc: origin, priority: '1.0'},
     {loc: `${origin}/products`, priority: '0.8'},
     {loc: `${origin}/videos`, priority: '0.5'},
+    ...Object.entries(FEATURES)
+      .filter(([, f]) => f.brand === brand.id)
+      .map(([slug]) => ({loc: `${origin}/features/${slug}`, priority: '0.6'})),
     ...brand.nav.map((n) => ({
       loc: `${origin}/collections/${n.handle}`,
       priority: '0.7',

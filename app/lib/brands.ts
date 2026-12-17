@@ -45,8 +45,9 @@ export interface BrandCopy {
   heroSecondaryHref?: string;
   /** ヒーローに敷く横長のビジュアル。未指定なら商品画像を出す。 */
   heroImage?: {url: string; alt: string};
-  /** ヒーローで切り替えて見せる画像。指定があれば heroImage より優先する。 */
-  heroSlides?: {url: string; alt: string; caption: string}[];
+  /** ヒーローで切り替えて見せる画像。指定があれば heroImage より優先する。
+   *  feature があれば、画像をクリックすると特集ページ /features/<feature> へ進む（中身は app/lib/features.ts） */
+  heroSlides?: {url: string; alt: string; caption: string; feature?: string}[];
   /** ヒーローのボタンの下に出す小さなお知らせ（例：送料無料のコード） */
   heroNote?: {label: string; detail: string; code?: string};
   featuredEyebrow: string;
@@ -357,36 +358,43 @@ export const BRANDS: Record<BrandId, BrandDefinition> = {
           url: '/images/canvaswears-hero-gift-v1.jpg',
           alt: '桜柄で「祝卒業」と入れたサッカーボール、「祝優勝」と入れたバスケットボール、ロゴ入りの野球ボールとアメフトボールを棚に飾った記念ボールのギフト。見出し「思い出を、飾れるギフトに。」。ボールは空気を抜いた状態でお届けします（仕上がりイメージ・合成）',
           caption: '卒業・優勝の記念ボールをギフトに',
+          feature: 'gift-ball',
         },
         {
           url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-0-corporate.jpg?v=1796674925',
           alt: '架空の「ナミカゼ株式会社」のイベントブースで、ロゴ入りのパーカー・帽子・エプロン・トートバッグを使うスタッフ（仕上がりイメージ・合成）',
           caption: '会社のロゴで、オリジナルグッズに',
+          feature: 'corporate',
         },
         {
           url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-1-family.jpg?v=1796674925',
           alt: '同じ柄のベスト・ロングワンピース・キッズ服・犬のバンダナで、海辺の芝生を歩く家族（仕上がりイメージ・合成）',
           caption: '家族とペットで、おそろい',
+          feature: 'family',
         },
         {
           url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-2-hula-b.jpg?v=1796674925',
           alt: '同じ柄のオフショルダードレスで海辺の芝生で踊るフラのチームと、アロハシャツのウクレレ奏者（仕上がりイメージ・合成）',
           caption: 'フラのチームで',
+          feature: 'hula',
         },
         {
           url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-3-wedding.jpg?v=1796674925',
           alt: '夕焼けのグラデーション柄のベストとロングワンピースで、ガーデンウェディングで乾杯する友人たち（仕上がりイメージ・合成）',
           caption: '結婚式のおそろいに',
+          feature: 'wedding',
         },
         {
           url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-4-staff.jpg?v=1796674925',
           alt: '同じ柄のアロハシャツとVネックTシャツで、海辺のカフェのテラスで働くスタッフ（仕上がりイメージ・合成）',
           caption: 'お店のユニフォームに',
+          feature: 'shop-uniform',
         },
         {
           url: 'https://cdn.shopify.com/s/files/1/0551/5549/1004/files/canvaswears-hero-v5-5-goods.jpg?v=1796674925',
           alt: 'ピンクとオレンジの同じ柄のクッション・ビーチタオル・ポーチ・トートバッグを砂浜に広げたピクニック（仕上がりイメージ・合成）',
           caption: '雑貨も同じ柄で',
+          feature: 'goods',
         },
       ],
     },
