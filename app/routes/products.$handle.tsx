@@ -6,7 +6,7 @@ import {
   useOutletContext,
   Link,
 } from 'react-router';
-import {Suspense, useState} from 'react';
+import {Suspense, useEffect, useState} from 'react';
 import {getSelectedProductOptions} from '@shopify/hydrogen';
 import {Image, Money, VariantSelector, getSeoMeta} from '~/lib/shopify-ui';
 import {addLinesToCart, useCart, useCartActions} from '~/lib/cart';
@@ -21,6 +21,7 @@ import {stripLegacyPatternPicker} from '~/lib/pattern-picker';
 import PatternLibraryPicker, {type SelectedLibraryPattern} from '~/components/PatternLibraryPicker';
 import Breadcrumbs from '~/components/Breadcrumbs';
 import {productCrumbs} from '~/lib/catalog-categories';
+import {DELIVERY_WINDOWS, formatDeliveryWindow} from '~/lib/delivery';
 
 export const meta = ({data}: any) => {
   if (!data?.product) return [{title: '商品'}];
@@ -224,6 +225,9 @@ export default function ProductDetail() {
   const [express, setExpress] = useState(false);
   const [adding, setAdding] = useState(false);
   const [cartError, setCartError] = useState<string | null>(null);
+  // お届け予定日は表示した日を起点に数える。ページがキャッシュされていても、ブラウザで開いた日に合わせ直す
+  const [today, setToday] = useState(() => new Date());
+  useEffect(() => setToday(new Date()), []);
   const cartId = useCart((state) => state.data.id);
   const {refresh: refreshCart} = useCartActions();
 
@@ -813,6 +817,39 @@ export default function ProductDetail() {
             {/* カートボタン */}
             <div className="space-y-3 mb-8">
               {isCustomPrint && <StepBadge n={4} label="カートに追加" />}
+              {isCustomPrint && (
+                <div
+                  className="p-4 text-sm"
+                  style={{
+                    backgroundColor: 'var(--color-surface)',
+                    border: '1px solid var(--color-border)',
+                    borderRadius: 'var(--radius)',
+                    color: 'var(--color-text)',
+                  }}
+                >
+                  <p className="font-bold mb-2">お届け予定（本日ご注文の場合）</p>
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                    <dt style={{color: 'var(--color-text-muted)'}}>通常</dt>
+                    <dd suppressHydrationWarning style={{fontWeight: express ? 400 : 700}}>
+                      {formatDeliveryWindow(today, DELIVERY_WINDOWS.standard)}ごろ
+                    </dd>
+                    {expressTier && (
+                      <>
+                        <dt style={{color: 'var(--color-text-muted)'}}>お急ぎ仕上げ</dt>
+                        <dd suppressHydrationWarning style={{fontWeight: express ? 700 : 400}}>
+                          {formatDeliveryWindow(today, DELIVERY_WINDOWS.express)}ごろ
+                          <span className="ml-1 text-xs" style={{color: 'var(--color-text-muted)'}}>
+                            （+¥{expressTier.price.toLocaleString('ja-JP')}／1点）
+                          </span>
+                        </dd>
+                      </>
+                    )}
+                  </dl>
+                  <p className="text-xs mt-2" style={{color: 'var(--color-text-muted)'}}>
+                    デザインがすぐに確定した場合の目安です。年末年始・春節などの混雑期は、遅れることがあります。
+                  </p>
+                </div>
+              )}
               {isAvailable && selectedVariant?.id ? (
                 <>
                   <button
